@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Path | FindMySkill</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="roadmap">
+
+<header>
+    <nav class="navbar">
+        <a href="/index.html" class="logo">FindMySkill<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/index.html#skills">Explore Skills</a>
+            <a href="/find-my-skill.html">Find My Skill</a>
+            <a href="/learning-path.html" class="active">Learning Path</a>
+            <a href="/index.html#about">About</a>
+        </div>
+
+        <a href="/find-my-skill.html" class="nav-btn">Retake Quiz</a>
+    </nav>
+</header>
+
+<main>
+    <!-- PROGRESS -->
+    <section class="progress-section" id="progress">
+        <div class="section-heading">
+            <span class="tagline">YOUR PROGRESS</span>
+            <h2>Learning Path &amp; Tracker</h2>
+            <p>Check off steps as you learn to track your progress automatically.</p>
+        </div>
+
+        <div class="progress-card">
+            <div class="progress-top">
+                <div>
+                    <h3 id="progressSkill">No skill selected yet</h3>
+                    <p id="progressText">Choose a skill below to begin learning.</p>
+                </div>
+                <div class="progress-number" id="progressPercent">0%</div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div id="progressTasks" class="progress-tasks">
+                Your learning tasks will appear here.
+            </div>
+        </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="roadmap-section" id="roadmap">
+        <div class="section-heading">
+            <span class="tagline">STEP-BY-STEP GUIDE</span>
+            <h2>Skill Roadmap</h2>
+            <p>Switch skills anytime or go back to the quiz for new recommendations.</p>
+        </div>
+
+        <div class="roadmap-selector">
+            <label for="roadmapSelect">Select a skill:</label>
+            <select id="roadmapSelect" onchange="showRoadmap()">
+                <option value="">Choose a skill</option>
+            </select>
+        </div>
+
+        <div id="roadmapContent" class="roadmap-content">
+            <p class="empty-state">Select a skill above to view its learning roadmap.</p>
+        </div>
+
+        <div class="page-footer-actions">
+            <a href="/find-my-skill.html" class="secondary-btn">&larr; Back to Find My Skill</a>
+            <a href="/index.html" class="secondary-btn">Back to Home</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <h3>FindMySkill<span>.</span></h3>
+    <p>Discover. Learn. Grow.</p>
+    <p class="copyright">&copy; 2026 FindMySkill. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,69 +1,94 @@
-import Image from "next/image";
+import Link from "next/link";
+import { SkillGrid } from "@/components/SkillGrid";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-           Hello world, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      {/* HOME */}
+      <section className="hero" id="home">
+        <div className="hero-content">
+          <span className="tagline">YOUR JOURNEY STARTS HERE</span>
+          <h1>
+            Discover Your Skills.
+            <br />
+            <span>Build Your Future.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p>
+            Not sure what skill to learn? Explore your interests, discover your
+            strengths and find a learning path that matches your goals.
           </p>
+          <Link href="/find-my-skill" className="primary-btn">
+            Discover My Skills &rarr;
+          </Link>
+          <div className="hero-note">Explore. Learn. Grow.</div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="hero-visual">
+          <div className="visual-circle">FMS</div>
+          <div className="visual-card card-one">Discover your potential</div>
+          <div className="visual-card card-two">Find your direction</div>
+          <div className="visual-card card-three">Start learning</div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="how-section">
+        <div className="section-heading">
+          <span className="tagline">SIMPLE STEPS</span>
+          <h2>How FindMySkill Works</h2>
+          <p>Your journey to discovering new skills starts with three steps.</p>
+        </div>
+
+        <div className="steps">
+          <div className="step">
+            <div className="step-icon">01</div>
+            <h3>01. Take a Quiz</h3>
+            <p>Answer simple questions about your interests and preferences.</p>
+          </div>
+          <div className="step">
+            <div className="step-icon">02</div>
+            <h3>02. Discover Skills</h3>
+            <p>Explore skill suggestions based on your answers.</p>
+          </div>
+          <div className="step">
+            <div className="step-icon">03</div>
+            <h3>03. Start Learning</h3>
+            <p>Follow a learning roadmap and track your progress.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* SKILL EXPLORER */}
+      <section className="skills-section" id="skills">
+        <div className="section-heading">
+          <span className="tagline">EXPLORE YOUR POSSIBILITIES</span>
+          <h2>Explore Different Skills</h2>
+          <p>There is always something new to learn.</p>
+        </div>
+
+        <SkillGrid />
+      </section>
+
+      {/* ABOUT */}
+      <section className="about-section" id="about">
+        <span className="tagline">ABOUT US</span>
+        <h2>Everyone Has a Skill to Discover.</h2>
+        <p>
+          FindMySkill is a student-focused skill discovery platform designed to
+          help beginners explore their interests, discover new learning
+          opportunities and take their first steps towards personal and
+          professional growth.
+        </p>
+      </section>
+
+      {/* CTA */}
+      <section className="cta-section">
+        <h2>Your Future Starts With One Step.</h2>
+        <p>Discover what you can learn today.</p>
+        <Link href="/find-my-skill" className="primary-btn">
+          Find My Skill &rarr;
+        </Link>
+      </section>
+    </>
   );
 }

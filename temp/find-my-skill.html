@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find My Skill | FindMySkill</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="quiz">
+
+<header>
+    <nav class="navbar">
+        <a href="/index.html" class="logo">FindMySkill<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="/index.html">Home</a>
+            <a href="/index.html#skills">Explore Skills</a>
+            <a href="/find-my-skill.html" class="active">Find My Skill</a>
+            <a href="/learning-path.html">Learning Path</a>
+            <a href="/index.html#about">About</a>
+        </div>
+
+        <a href="/learning-path.html" class="nav-btn">Learning Path</a>
+    </nav>
+</header>
+
+<main>
+    <!-- QUIZ -->
+    <section class="quiz-section" id="quiz">
+        <div class="section-heading">
+            <span class="tagline">LET'S FIND YOUR DIRECTION</span>
+            <h2>Discover Your Skills</h2>
+            <p>Answer 6 simple questions to get tailored skill matches and open your learning path.</p>
+        </div>
+
+        <div class="quiz-box" id="quizBox">
+            <div class="quiz-intro">
+                <div class="quiz-badge">QUIZ</div>
+                <h3>Ready to discover your potential?</h3>
+                <p>There are no right or wrong answers. Pick what sounds most interesting to you.</p>
+                <button class="primary-btn" onclick="beginQuiz()">Start Quiz</button>
+            </div>
+        </div>
+
+        <div id="resultBox" class="result-box hidden"></div>
+    </section>
+
+    <!-- ALL SKILLS QUICK PICK -->
+    <section class="skills-section" id="all-skills">
+        <div class="section-heading">
+            <span class="tagline">OR BROWSE DIRECTLY</span>
+            <h2>Jump Straight Into a Skill</h2>
+            <p>Already have a skill in mind? Open its dedicated learning path.</p>
+        </div>
+
+        <div class="skill-grid" id="quizSkillGrid"></div>
+    </section>
+</main>
+
+<footer>
+    <h3>FindMySkill<span>.</span></h3>
+    <p>Discover. Learn. Grow.</p>
+    <p class="copyright">&copy; 2026 FindMySkill. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
