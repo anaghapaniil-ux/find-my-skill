@@ -297,8 +297,10 @@ section {
 
 .primary-btn:active,
 .nav-btn:active,
-.secondary-btn:active {
-  transform: translateY(0);
+.secondary-btn:active,
+.option-btn:active:not(:disabled),
+.theme-toggle:active:not(:disabled) {
+  transform: scale(0.97) translateY(0);
 }
 
 .secondary-btn {
