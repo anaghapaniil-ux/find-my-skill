@@ -2,6 +2,22 @@ import Link from "next/link";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SkillGrid } from "@/components/SkillGrid";
 
+function renderLetters(text: string, accent = false) {
+  return text.split(" ").map((word, wIdx, arr) => (
+    <span key={`${word}-${wIdx}`} className="hero-word-wrap">
+      {word.split("").map((char, cIdx) => (
+        <span
+          key={`${char}-${cIdx}`}
+          className={`hero-letter${accent ? " hero-letter-accent" : ""}`}
+        >
+          {char}
+        </span>
+      ))}
+      {wIdx < arr.length - 1 ? " " : null}
+    </span>
+  ));
+}
+
 export default function Home() {
   return (
     <>
@@ -10,13 +26,9 @@ export default function Home() {
         <div className="hero-content">
           <span className="tagline">YOUR JOURNEY STARTS HERE</span>
           <h1>
-            <span className="hero-word">Discover</span>{" "}
-            <span className="hero-word">Your</span>{" "}
-            <span className="hero-word">Skills.</span>
+            {renderLetters("Discover Your Skills.")}
             <br />
-            <span className="hero-word hero-word-accent">Build</span>{" "}
-            <span className="hero-word hero-word-accent">Your</span>{" "}
-            <span className="hero-word hero-word-accent">Future.</span>
+            {renderLetters("Build Your Future.", true)}
           </h1>
           <p>
             Not sure what skill to learn? Explore your interests, discover your
