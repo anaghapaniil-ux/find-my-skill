@@ -69,7 +69,13 @@ export function Navbar() {
           >
             Home
           </Link>
-          <Link href="/#skills">Explore Skills</Link>
+          <Link
+            href="/explore-skills"
+            className={pathname === "/explore-skills" ? "active" : undefined}
+            aria-current={pathname === "/explore-skills" ? "page" : undefined}
+          >
+            Explore Skills
+          </Link>
           <Link
             href="/find-my-skill"
             className={pathname === "/find-my-skill" ? "active" : undefined}
@@ -84,7 +90,13 @@ export function Navbar() {
           >
             Learning Path
           </Link>
-          <Link href="/#about">About</Link>
+          <Link
+            href="/about"
+            className={pathname === "/about" ? "active" : undefined}
+            aria-current={pathname === "/about" ? "page" : undefined}
+          >
+            About
+          </Link>
         </div>
 
         <div className="nav-actions">
