@@ -357,7 +357,7 @@ section {
   display: inline-block;
   color: inherit;
   cursor: default;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease, text-shadow 0.25s ease;
 }
 
 .hero h1 .hero-letter-accent {
@@ -368,6 +368,9 @@ section {
   .hero h1 .hero-letter:hover {
     transform: scale(1.28) translateY(-3px);
     color: var(--primary);
+    text-shadow:
+      0 0 12px rgba(240, 164, 93, 0.75),
+      0 0 24px rgba(184, 68, 27, 0.45);
   }
 }
 
