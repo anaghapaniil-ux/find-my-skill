@@ -991,15 +991,17 @@ footer p {
 @keyframes fms-page-in {
   from {
     opacity: 0;
+    transform: translateY(14px) scale(0.99);
   }
   to {
     opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .page-transition {
-    animation: fms-page-in 0.25s ease-out both;
+    animation: fms-page-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
