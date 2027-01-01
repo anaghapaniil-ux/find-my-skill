@@ -17,10 +17,27 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FindMySkill | Discover Your Potential",
+  title: {
+    default: "FindMySkill | Discover Your Potential",
+    template: "%s",
+  },
   description:
     "Explore your interests, discover your strengths, and follow a step-by-step learning path.",
+  openGraph: {
+    title: "FindMySkill | Discover Your Potential",
+    description:
+      "Student-focused skill discovery quiz and step-by-step learning roadmap tracker.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "FindMySkill | Discover Your Potential",
+    description:
+      "Student-focused skill discovery quiz and step-by-step learning roadmap tracker.",
+  },
 };
+
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -29,9 +46,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${dmSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <Navbar />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <Footer />
       </body>
     </html>

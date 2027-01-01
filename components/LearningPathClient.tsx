@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { Toast } from "@/components/Toast";
 import { skills } from "@/lib/skills";
 
 const emptySubscribe = () => () => {};
@@ -36,6 +37,20 @@ export function LearningPathClient() {
   );
   const [overrideSkill, setOverrideSkill] = useState<string | null>(null);
   const [, setRevision] = useState(0);
+  const [toast, setToast] = useState<{
+    message: string;
+    undoData?: { skillId: string; steps: number[] };
+  } | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showToast = (
+    message: string,
+    undoData?: { skillId: string; steps: number[] }
+  ) => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setToast({ message, undoData });
+    timerRef.current = setTimeout(() => setToast(null), 3500);
+  };
 
   const querySkill = searchParams.get("skill");
   const validQuerySkill =
@@ -78,6 +93,47 @@ export function LearningPathClient() {
       // ignore storage errors
     }
     setRevision((r) => r + 1);
+    const skillObj = skills.find((s) => s.id === selectedSkill);
+    if (skillObj && checked && next.length === skillObj.steps.length) {
+      showToast(`Completed ${skillObj.name}!`);
+    } else if (checked) {
+      showToast("Progress saved.");
+    }
+  };
+
+  const resetProgress = () => {
+    const active = skills.find((s) => s.id === selectedSkill);
+    if (!active || completed.length === 0) return;
+    const confirmed = window.confirm(
+      `Reset all completed steps for "${active.name}"?`
+    );
+    if (!confirmed) return;
+
+    const backup = [...completed];
+    try {
+      localStorage.removeItem(`completed_${active.id}`);
+    } catch {
+      // ignore storage errors
+    }
+    setRevision((r) => r + 1);
+    showToast(`Reset progress for ${active.name}.`, {
+      skillId: active.id,
+      steps: backup,
+    });
+  };
+
+  const undoReset = () => {
+    if (!toast?.undoData) return;
+    try {
+      localStorage.setItem(
+        `completed_${toast.undoData.skillId}`,
+        JSON.stringify(toast.undoData.steps)
+      );
+    } catch {
+      // ignore storage errors
+    }
+    setRevision((r) => r + 1);
+    setToast(null);
   };
 
   const activeSkill = skills.find((item) => item.id === selectedSkill);
@@ -90,16 +146,18 @@ export function LearningPathClient() {
       <section className="progress-section" id="progress">
         <div className="section-heading">
           <span className="tagline">YOUR PROGRESS</span>
-          <h2>Learning Path &amp; Tracker</h2>
-          <p>Check off steps as you learn to track your progress automatically.</p>
+          <h1>Learning Path &amp; Tracker</h1>
+          <p>
+            Check off steps as you learn to track your progress automatically.
+          </p>
         </div>
 
         <div className="progress-card">
           <div className="progress-top">
             <div>
-              <h3 id="progressSkill">
+              <h2 id="progressSkill" style={{ fontSize: "20px" }}>
                 {activeSkill ? activeSkill.name : "No skill selected yet"}
-              </h3>
+              </h2>
               <p id="progressText">
                 {activeSkill
                   ? `${completed.length} of ${activeSkill.steps.length} topics completed`
@@ -111,7 +169,13 @@ export function LearningPathClient() {
             </div>
           </div>
 
-          <div className="progress-track">
+          <div
+            className="progress-track"
+            role="progressbar"
+            aria-valuenow={percentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
             <div
               className="progress-fill"
               id="progressFill"
@@ -157,14 +221,34 @@ export function LearningPathClient() {
 
         <div id="roadmapContent" className="roadmap-content">
           {!activeSkill ? (
-            <p className="empty-state">
-              Select a skill above to view its learning roadmap.
-            </p>
+            <div className="empty-state-box">
+              <div className="empty-state-icon" aria-hidden="true">
+                🧭
+              </div>
+              <p className="empty-state">
+                Select a skill above to view its step-by-step roadmap, or take
+                our quick quiz for personalized matches.
+              </p>
+              <Link href="/find-my-skill" className="primary-btn">
+                Take the Quiz &rarr;
+              </Link>
+            </div>
           ) : (
             <>
-              <div className="roadmap-header">
-                <h3>{activeSkill.name} Roadmap</h3>
-                <p>Follow these steps to start learning.</p>
+              <div className="roadmap-header roadmap-header-row">
+                <div>
+                  <h3>{activeSkill.name} Roadmap</h3>
+                  <p>Follow these steps to start learning.</p>
+                </div>
+                {completed.length > 0 && (
+                  <button
+                    type="button"
+                    className="danger-link"
+                    onClick={resetProgress}
+                  >
+                    Reset progress
+                  </button>
+                )}
               </div>
 
               {activeSkill.steps.map((step, index) => {
@@ -202,6 +286,14 @@ export function LearningPathClient() {
           </Link>
         </div>
       </section>
+
+      {toast && (
+        <Toast
+          message={toast.message}
+          actionLabel={toast.undoData ? "Undo" : undefined}
+          onAction={toast.undoData ? undoReset : undefined}
+        />
+      )}
     </>
   );
 }

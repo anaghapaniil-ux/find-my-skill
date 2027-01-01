@@ -10,6 +10,8 @@ export function QuizClient() {
   const [stage, setStage] = useState<Stage>("intro");
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
+  const [touched, setTouched] = useState(false);
+  const [isCalculating, setIsCalculating] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -36,17 +38,22 @@ export function QuizClient() {
   const beginQuiz = () => {
     setCurrentQuestion(0);
     setAnswers([]);
+    setTouched(false);
+    setIsCalculating(false);
     setStage("questions");
   };
 
   const retakeQuiz = () => {
     setCurrentQuestion(0);
     setAnswers([]);
+    setTouched(false);
+    setIsCalculating(false);
     setStage("intro");
     sectionRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   const selectAnswer = (skillId: string) => {
+    setTouched(false);
     setAnswers((prev) => {
       const next = [...prev];
       next[currentQuestion] = skillId;
@@ -55,34 +62,44 @@ export function QuizClient() {
   };
 
   const nextQuestion = () => {
-    if (!answers[currentQuestion]) return;
+    if (!answers[currentQuestion]) {
+      setTouched(true);
+      return;
+    }
+    setTouched(false);
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion((prev) => prev + 1);
     } else {
-      setStage("results");
+      setIsCalculating(true);
       setTimeout(() => {
-        resultRef.current?.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
-      }, 0);
+        setIsCalculating(false);
+        setStage("results");
+        setTimeout(() => {
+          resultRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+        }, 0);
+      }, 350);
     }
   };
 
   const previousQuestion = () => {
     if (currentQuestion > 0) {
+      setTouched(false);
       setCurrentQuestion((prev) => prev - 1);
     }
   };
 
   const question = questions[currentQuestion];
   const progressPercent = ((currentQuestion + 1) / questions.length) * 100;
+  const hasError = touched && !answers[currentQuestion];
 
   return (
     <section className="quiz-section" id="quiz" ref={sectionRef}>
       <div className="section-heading">
         <span className="tagline">LET&apos;S FIND YOUR DIRECTION</span>
-        <h2>Discover Your Skills</h2>
+        <h1>Discover Your Skills</h1>
         <p>
           Answer 6 simple questions to get tailored skill matches and open your
           learning path.
@@ -94,7 +111,7 @@ export function QuizClient() {
           {stage === "intro" ? (
             <div className="quiz-intro">
               <div className="quiz-badge">QUIZ</div>
-              <h3>Ready to discover your potential?</h3>
+              <h2>Ready to discover your potential?</h2>
               <p>
                 There are no right or wrong answers. Pick what sounds most
                 interesting to you.
@@ -113,31 +130,52 @@ export function QuizClient() {
                 QUESTION {currentQuestion + 1} OF {questions.length}
               </div>
 
-              <div className="quiz-progress">
+              <div
+                className="quiz-progress"
+                role="progressbar"
+                aria-valuenow={Math.round(progressPercent)}
+                aria-valuemin={0}
+                aria-valuemax={100}
+              >
                 <div style={{ width: `${progressPercent}%` }} />
               </div>
 
-              <h3 className="quiz-question">{question.question}</h3>
+              <h2 className="quiz-question">{question.question}</h2>
 
-              <div className="quiz-options">
-                {question.options.map((option) => (
-                  <button
-                    key={option.text}
-                    type="button"
-                    className={`option-btn${answers[currentQuestion] === option.skill ? " selected" : ""}`}
-                    onClick={() => selectAnswer(option.skill)}
-                  >
-                    {option.text}
-                  </button>
-                ))}
+              <div
+                className="quiz-options"
+                role="radiogroup"
+                aria-label={question.question}
+              >
+                {question.options.map((option) => {
+                  const selected = answers[currentQuestion] === option.skill;
+                  return (
+                    <button
+                      key={option.text}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      className={`option-btn${selected ? " selected" : ""}`}
+                      onClick={() => selectAnswer(option.skill)}
+                    >
+                      {option.text}
+                    </button>
+                  );
+                })}
               </div>
+
+              {hasError && (
+                <p className="field-error" role="alert">
+                  Please choose an option before continuing.
+                </p>
+              )}
 
               <div className="quiz-controls">
                 <button
                   type="button"
                   className="secondary-btn"
                   onClick={previousQuestion}
-                  disabled={currentQuestion === 0}
+                  disabled={currentQuestion === 0 || isCalculating}
                 >
                   &larr; Previous
                 </button>
@@ -147,11 +185,19 @@ export function QuizClient() {
                   className="primary-btn"
                   id="nextBtn"
                   onClick={nextQuestion}
-                  disabled={!answers[currentQuestion]}
+                  disabled={isCalculating}
+                  aria-disabled={!answers[currentQuestion] || isCalculating}
                 >
-                  {currentQuestion === questions.length - 1
-                    ? "See Results"
-                    : "Next \u2192"}
+                  {isCalculating ? (
+                    <>
+                      <span className="btn-spinner" aria-hidden="true" />
+                      Saving...
+                    </>
+                  ) : currentQuestion === questions.length - 1 ? (
+                    "See Results"
+                  ) : (
+                    "Next \u2192"
+                  )}
                 </button>
               </div>
             </>
