@@ -959,6 +959,33 @@ footer p {
   opacity: 0.75;
 }
 
+/* #3 ENTRANCE ANIMATION */
+
+@keyframes fms-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-content > *,
+  .hero-visual {
+    animation: fms-enter 0.45s cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .hero-content > *:nth-child(1) { animation-delay: 0ms; }
+  .hero-content > *:nth-child(2) { animation-delay: 70ms; }
+  .hero-content > *:nth-child(3) { animation-delay: 140ms; }
+  .hero-content > *:nth-child(4) { animation-delay: 210ms; }
+  .hero-content > *:nth-child(5) { animation-delay: 260ms; }
+  .hero-visual { animation-delay: 160ms; }
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 860px) {
