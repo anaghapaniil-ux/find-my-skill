@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Skill {
+  id          String         @id
+  name        String
+  code        String
+  description String
+  sortOrder   Int            @default(0)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  steps       SkillStep[]
+  quizOptions QuizOption[]
+  progress    UserProgress[]
+}
+
+model SkillStep {
+  id        String @id @default(cuid())
+  skillId   String
+  stepIndex Int
+  title     String
+
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@unique([skillId, stepIndex])
+  @@index([skillId])
+}
+
+model QuizQuestion {
+  id        Int          @id @default(autoincrement())
+  prompt    String
+  sortOrder Int          @default(0)
+  options   QuizOption[]
+}
+
+model QuizOption {
+  id         String @id @default(cuid())
+  questionId Int
+  text       String
+  skillId    String
+
+  question QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  skill    Skill        @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+  @@index([skillId])
+}
+
+model UserProgress {
+  id         String   @id @default(cuid())
+  sessionKey String
+  skillId    String
+  stepIndex  Int
+  completed  Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionKey, skillId, stepIndex])
+  @@index([sessionKey, skillId])
+}
