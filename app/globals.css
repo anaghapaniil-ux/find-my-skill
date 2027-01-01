@@ -989,7 +989,7 @@ footer p {
 @media (prefers-reduced-motion: no-preference) {
   .hero-content > *,
   .hero-visual {
-    animation: fms-enter 0.45s cubic-bezier(0.2, 0, 0, 1) both;
+    animation: fms-enter 0.45s cubic-bezier(0.2, 0, 0, 1) backwards;
   }
 
   .hero-content > *:nth-child(1) { animation-delay: 0ms; }
