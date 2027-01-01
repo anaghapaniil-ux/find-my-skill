@@ -348,6 +348,24 @@ section {
   color: var(--primary);
 }
 
+.hero h1 .hero-word {
+  display: inline-block;
+  color: inherit;
+  cursor: default;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.hero h1 .hero-word-accent {
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .hero-word:hover {
+    transform: scale(1.14) translateY(-2px);
+    color: var(--primary);
+  }
+}
+
 .hero-content > p {
   color: var(--text-muted);
   font-size: 17px;

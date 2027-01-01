@@ -10,9 +10,13 @@ export default function Home() {
         <div className="hero-content">
           <span className="tagline">YOUR JOURNEY STARTS HERE</span>
           <h1>
-            Discover Your Skills.
+            <span className="hero-word">Discover</span>{" "}
+            <span className="hero-word">Your</span>{" "}
+            <span className="hero-word">Skills.</span>
             <br />
-            <span>Build Your Future.</span>
+            <span className="hero-word hero-word-accent">Build</span>{" "}
+            <span className="hero-word hero-word-accent">Your</span>{" "}
+            <span className="hero-word hero-word-accent">Future.</span>
           </h1>
           <p>
             Not sure what skill to learn? Explore your interests, discover your
