@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { getLearningPathUrl, skills } from "@/lib/skills";
+import { getLearningPathUrl, skills as defaultSkills, type Skill } from "@/lib/skills";
 
-export function SkillGrid() {
+export function SkillGrid({ initialSkills }: { initialSkills?: Skill[] }) {
+  const skills = initialSkills ?? defaultSkills;
   const [query, setQuery] = useState("");
 
   const saveSelectedSkill = (id: string) => {

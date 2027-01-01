@@ -2,11 +2,25 @@
 
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import { getLearningPathUrl, questions, skills, type Skill } from "@/lib/skills";
+import {
+  getLearningPathUrl,
+  questions as defaultQuestions,
+  skills as defaultSkills,
+  type QuizQuestion,
+  type Skill,
+} from "@/lib/skills";
 
 type Stage = "intro" | "questions" | "results";
 
-export function QuizClient() {
+export function QuizClient({
+  initialSkills,
+  initialQuestions,
+}: {
+  initialSkills?: Skill[];
+  initialQuestions?: QuizQuestion[];
+}) {
+  const skills = initialSkills ?? defaultSkills;
+  const questions = initialQuestions ?? defaultQuestions;
   const [stage, setStage] = useState<Stage>("intro");
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
@@ -25,7 +39,7 @@ export function QuizClient() {
       if (answer in scores) scores[answer]++;
     });
     return [...skills].sort((a, b) => scores[b.id] - scores[a.id]).slice(0, 3);
-  }, [answers, stage]);
+  }, [answers, skills, stage]);
 
   const saveSelectedSkill = (id: string) => {
     try {

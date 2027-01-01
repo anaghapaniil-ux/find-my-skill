@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { SkillGrid } from "@/components/SkillGrid";
+import { getSkillsFromDb } from "@/lib/db-data";
 
 function renderLetters(text: string, accent = false) {
   return text.split(" ").map((word, wIdx, arr) => (
@@ -18,7 +19,8 @@ function renderLetters(text: string, accent = false) {
   ));
 }
 
-export default function Home() {
+export default async function Home() {
+  const dbSkills = await getSkillsFromDb();
   return (
     <>
       {/* HOME */}
@@ -90,7 +92,7 @@ export default function Home() {
             <p>There is always something new to learn.</p>
           </div>
 
-          <SkillGrid />
+          <SkillGrid initialSkills={dbSkills} />
         </ScrollReveal>
       </section>
 
