@@ -409,13 +409,13 @@ section {
 
 @keyframes fms-mirror-flip {
   0% {
-    transform: scaleX(1) scale(1);
+    transform: perspective(900px) rotateY(0deg) scale(1);
   }
   50% {
-    transform: scaleX(-1) scale(1.04);
+    transform: perspective(900px) rotateY(180deg) scale(1.04);
   }
   100% {
-    transform: scaleX(1) scale(1);
+    transform: perspective(900px) rotateY(360deg) scale(1);
   }
 }
 
