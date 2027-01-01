@@ -381,6 +381,28 @@ section {
   font-weight: 800;
   letter-spacing: 0.06em;
   color: var(--primary);
+  display: inline-block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-visual {
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-visual:hover {
+    transform: scale(1.04);
+    box-shadow: 0 18px 40px rgba(184, 68, 27, 0.22);
+  }
+
+  .hero-visual:hover .visual-circle {
+    transform: rotate(360deg);
+  }
+
+  .hero-visual:hover .visual-card {
+    transform: translateY(-4px);
+  }
 }
 
 .visual-card {
@@ -394,6 +416,7 @@ section {
   font-weight: 700;
   color: var(--text);
   white-space: nowrap;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card-one { top: 22px; right: -36px; }
