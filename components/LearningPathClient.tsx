@@ -136,6 +136,17 @@ export function LearningPathClient() {
     setToast(null);
   };
 
+  const copyShareLink = async () => {
+    if (!selectedSkill) return;
+    const url = `${window.location.origin}/learning-path?skill=${encodeURIComponent(selectedSkill)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("Roadmap link copied to clipboard!");
+    } catch {
+      showToast("Could not copy link.");
+    }
+  };
+
   const activeSkill = skills.find((item) => item.id === selectedSkill);
   const percentage = activeSkill
     ? Math.round((completed.length / activeSkill.steps.length) * 100)
@@ -240,15 +251,25 @@ export function LearningPathClient() {
                   <h3>{activeSkill.name} Roadmap</h3>
                   <p>Follow these steps to start learning.</p>
                 </div>
-                {completed.length > 0 && (
+                <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
                   <button
                     type="button"
-                    className="danger-link"
-                    onClick={resetProgress}
+                    className="secondary-btn"
+                    style={{ padding: "6px 10px", fontSize: "13px" }}
+                    onClick={copyShareLink}
                   >
-                    Reset progress
+                    Copy link
                   </button>
-                )}
+                  {completed.length > 0 && (
+                    <button
+                      type="button"
+                      className="danger-link"
+                      onClick={resetProgress}
+                    >
+                      Reset progress
+                    </button>
+                  )}
+                </div>
               </div>
 
               {activeSkill.steps.map((step, index) => {
